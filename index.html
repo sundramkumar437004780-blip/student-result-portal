@@ -5,96 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Result Portal</title>
 <style>
-*{box-sizing:border-box} :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172b42;background:#f1f5f9;line-height:1.5} body{margin:0} button,input,textarea{font:inherit} button{cursor:pointer} .top{background:#132d4a;color:white;padding:18px max(24px,calc((100vw - 960px)/2));display:flex;align-items:center;gap:12px} .logo{width:40px;height:40px;background:#2d5a83;border-radius:12px;display:grid;place-items:center;flex:none} .brand{font-weight:700;font-size:17px} .sub{font-size:12px;color:#c3d5e7} main{max-width:960px;margin:0 auto;padding:52px 24px 36px} .eyebrow{font-size:12px;letter-spacing:.14em;font-weight:750;color:#176b72;text-transform:uppercase} h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.045em;line-height:1.12;margin:10px 0 12px} p{margin:0} .intro{color:#526578;max-width:620px;font-size:17px} .card{background:white;border:1px solid #d9e3ed;border-radius:20px;box-shadow:0 8px 24px #223c5910;padding:26px;margin-top:26px} h2{font-size:22px;letter-spacing:-.025em;margin:0 0 7px} .muted{color:#526578;font-size:14px} label{display:block;font-size:14px;font-weight:650;margin:16px 0 6px} input,textarea{width:100%;border:1px solid #bacada;background:#fff;color:#172b42;border-radius:10px;padding:12px 14px;outline-offset:2px} .search{display:flex;gap:10px;margin-top:6px} .search input{min-width:0} .primary{background:#146c70;color:white;border:0;border-radius:10px;padding:12px 20px;font-weight:700;white-space:nowrap} .primary:hover{background:#10575b} .secondary{background:#f5f8fb;border:1px solid #ccd9e5;border-radius:9px;padding:9px 14px;color:#24415c;font-weight:650} .sample{margin-top:14px;font-size:14px;color:#526578} .link{padding:0;background:none;border:0;color:#12676d;text-decoration:underline;font-weight:650} .result{margin-top:20px;border:1px solid #b9d9d5;background:#f1faf7;padding:20px;border-radius:14px} .result h3{margin:0 0 12px;font-size:21px} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .field{background:white;border:1px solid #d5e7e2;border-radius:10px;padding:12px;overflow-wrap:anywhere} .field small{display:block;color:#526578;font-size:12px} .field strong{display:block;margin-top:3px} .error{color:#9b2929;background:#fff3f2;border:1px solid #f0c6c2;border-radius:10px;padding:12px;margin-top:16px} details{margin-top:24px;background:white;border:1px solid #d9e3ed;border-radius:16px;padding:18px 22px} summary{font-weight:700;cursor:pointer} .editor{margin-top:16px} .editrow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e2e9f0;overflow-wrap:anywhere} .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px} .notice{margin-top:14px;font-size:13px;color:#526578} footer{margin-top:28px;color:#627588;font-size:13px} [hidden]{display:none!important} @media(max-width:540px){main{padding-top:32px}.card{padding:18px}.search{flex-direction:column}.grid{grid-template-columns:1fr 1fr}.top{padding:14px 20px}} 
+*{box-sizing:border-box}
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#192e43;background:#f1f5f9;line-height:1.5}
+body{margin:0}button,input{font:inherit}button{cursor:pointer}
+.top{background:#132d4a;color:#fff;padding:18px max(22px,calc((100vw - 960px)/2));display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:#2d5a83;display:grid;place-items:center;flex:none}
+.brand{font-size:18px;font-weight:750}.sub{color:#c3d5e7;font-size:12px}
+main{max-width:960px;margin:auto;padding:42px 22px 36px}.eyebrow{color:#176b72;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750}
+h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.045em;line-height:1.12;margin:10px 0}h2{font-size:23px;margin:0 0 6px;letter-spacing:-.025em}h3{margin:0 0 12px;font-size:20px}
+p{margin:0}.muted{color:#526578;font-size:14px}.intro{font-size:17px;color:#526578}
+.card,details{background:white;border:1px solid #d9e3ed;border-radius:18px;padding:24px;margin-top:24px;box-shadow:0 8px 24px #223c590c}
+label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}
+input{width:100%;min-width:0;border:1px solid #bacada;background:white;color:#172b42;border-radius:9px;padding:10px 12px;outline-offset:2px}
+.search,.actions{display:flex;gap:10px;flex-wrap:wrap}.search{flex-wrap:nowrap}.search input{flex:1}
+button{border:0;border-radius:9px;padding:10px 16px;font-weight:700}
+.primary{background:#146c70;color:#fff}.primary:hover{background:#10575b}
+.secondary{background:#f4f7fa;border:1px solid #ccd9e5;color:#24415c}
+.link{background:none;color:#12676d;text-decoration:underline;padding:0}
+.sample,.notice{margin-top:14px;color:#526578;font-size:14px}
+.result{margin-top:20px;border:1px solid #b9d9d5;background:#f1faf7;padding:20px;border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.field{background:white;border:1px solid #d5e7e2;border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.field small{display:block;color:#526578;font-size:12px}.field strong{display:block;margin-top:3px}
+table{border-collapse:collapse;width:100%;margin:16px 0;background:white;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #dce5ed}th{background:#eaf1f6;color:#334d64;font-size:13px}
+.pass{color:#146c45}.fail,.error{color:#a02a2a}.error{background:#fff3f2;border-radius:10px;padding:12px;margin-top:14px}
+summary{font-weight:750;cursor:pointer;font-size:18px}.editor{margin-top:14px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.marksEdit{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:8px;align-items:center;margin:7px 0}
+.marksEdit input{padding:8px 10px}.marksHead{font-size:12px;color:#526578;font-weight:700}
+.preview{background:#eaf5f3;border-radius:10px;padding:12px;margin-top:12px;font-weight:650}
+.actions{margin-top:14px}.editrow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #e2e9f0;padding:10px 0;overflow-wrap:anywhere}
+.editrow .actions{margin:0}.editrow button{padding:6px 10px;font-size:13px}
+footer{margin-top:26px;color:#627588;font-size:13px}[hidden]{display:none!important}
+@media(max-width:560px){main{padding:26px 14px}.card,details{padding:16px}.search{flex-direction:column}.grid,.formgrid{grid-template-columns:1fr 1fr}.marksEdit{grid-template-columns:1fr .8fr .8fr;font-size:14px}th,td{padding:8px 6px}.editrow{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header class="top"><div class="logo" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5zM6 11v5c3 3 9 3 12 0v-5M22 9v7"/></svg></div><div><div class="brand">Student Result Portal</div><div class="sub">Academic results</div></div></header>
+<header class="top"><div class="logo" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5zM6 11v5c3 3 9 3 12 0v-5M22 9v7"/></svg></div><div><div class="brand">Student Result Portal</div><div class="sub">Academic results</div></div></header>
 <main>
 <div class="eyebrow">Result services</div>
 <h1>Check your result</h1>
-<p class="intro">Enter your student ID to view the result linked to it.</p>
+<p class="intro">Apna student ID enter karke subject-wise result dekhein.</p>
 <section class="card" aria-labelledby="lookupTitle">
-<h2 id="lookupTitle">Student ID lookup</h2><p class="muted">Apna ID number enter karein.</p>
+<h2 id="lookupTitle">Student ID lookup</h2>
 <form id="lookupForm"><label for="lookupId">Student ID</label><div class="search"><input id="lookupId" placeholder="e.g. 1001" required autocomplete="off"><button class="primary" type="submit">View result</button></div></form>
-<div class="sample">Try a sample ID <button type="button" class="link" id="sampleBtn">1001</button></div>
+<div class="sample" id="sampleLine">Try a sample ID <button type="button" class="link" id="sampleBtn">1001</button></div>
 <div id="message" class="error" role="status" hidden></div>
-<div id="result" class="result" aria-live="polite" hidden><h3>Result details</h3><div class="grid" id="resultGrid"></div></div>
+<div id="result" class="result" aria-live="polite" hidden>
+<h3>Result details</h3><div class="grid" id="studentGrid"></div>
+<table><thead><tr><th>Subject</th><th>Obtained</th><th>Out of</th></tr></thead><tbody id="marksRows"></tbody></table>
+<div class="grid" id="totalGrid"></div><p class="notice" id="passNote"></p>
+</div>
 </section>
-<details id="settings"><summary>Edit sample results</summary>
-<div class="editor"><p class="muted">Yahan ID aur result add ya edit karein. Changes isi browser mein save hote hain. Updated website share karne ke liye neeche download karein.</p>
-<form id="editForm"><label for="editId">Student ID</label><input id="editId" required placeholder="e.g. 1004"><label for="editName">Student name</label><input id="editName" required placeholder="e.g. Neha"><label for="editClass">Class</label><input id="editClass" required placeholder="e.g. 10 A"><label for="editMarks">Marks</label><input id="editMarks" required placeholder="e.g. 88/100"><label for="editStatus">Result / custom message</label><input id="editStatus" required placeholder="e.g. Pass"><div class="actions"><button type="submit" class="primary">Save result</button><button type="button" class="secondary" id="clearEdit">Clear form</button></div></form>
-<div id="records"></div><div class="actions"><button type="button" class="secondary" id="download">Download updated website</button></div>
-<p id="editNotice" class="notice" role="status"></p><p class="notice">Downloaded HTML mein saare saved results included honge. Public hosting par real student records public ho sakte hain. Demo ke liye sample data use karein.</p></div>
-</details>
-<footer>Demo portal · Sample records can be changed above.</footer>
+<details id="settings"><summary>Add / edit results</summary>
+<div class="editor">
+<p class="muted">ID aur student details bharein. Har subject ke obtained marks aur maximum marks daalein. Total, percentage aur pass/fail apne aap calculate honge.</p>
+<form id="editForm">
+<div class="formgrid">
+<div><label for="editId">Student ID</label><input id="editId" required placeholder="e.g. 1004"></div>
+<div><label for="editName">Student name</label><input id="editName" required placeholder="e.g. Neha"></div>
+<div><label for="editClass">Class</label><input id="editClass" required placeholder="e.g. 10"></div>
+<div><label for="editSection">Section</label><input id="editSection" required placeholder="e.g. A"></div>
+</div>
+<label>Subject marks</label>
+<div class="marksEdit marksHead"><span>Subject</span><span>Obtained</span><span>Out of</span></div>
+<div id="subjectInputs"></div>
+<label for="passPercent">Minimum passing percentage per subject</label><input id="passPercent" type="number" min="0" max="100" step="any" value="33" required>
+<div class="preview" id="preview" role="status">Total 0 / 600 · Percentage 0% · Result —</div>
+<div class="actions"><button type="submit" class="primary">Save result</button><button type="button" class="secondary" id="clearEdit">Clear form</button></div>
+</form>
+<p class="notice" id="editNotice" role="status"></p>
+<div id="records"></div>
+<div class="actions"><button type="button" class="secondary" id="download">Download updated website</button></div>
+<p class="notice">Changes pehle isi browser mein save hote hain. Sabko updated results dikhane ke liye downloaded index.html ko GitHub repository mein upload karein. Public website mein asli students ke private records na daalein.</p>
+</div></details>
+<footer>Student Result Portal · Sample data</footer>
 </main>
-<script id="seed" type="application/json">[{"id":"1001","name":"Rahul","class":"10 A","marks":"85/100","status":"Pass"},{"id":"1002","name":"Priya","class":"10 A","marks":"92/100","status":"Pass"},{"id":"1003","name":"Aman","class":"10 B","marks":"76/100","status":"Pass"}]</script>
+<script id="seed" type="application/json">[{"id":"1001","name":"Rahul","class":"10","section":"A","pass":33,"marks":[{"obtained":82,"max":100},{"obtained":88,"max":100},{"obtained":91,"max":100},{"obtained":85,"max":100},{"obtained":79,"max":100},{"obtained":85,"max":100}]},{"id":"1002","name":"Priya","class":"10","section":"B","pass":33,"marks":[{"obtained":94,"max":100},{"obtained":91,"max":100},{"obtained":95,"max":100},{"obtained":89,"max":100},{"obtained":90,"max":100},{"obtained":93,"max":100}]}]</script>
 <script>
 const byId = id => document.getElementById(id);
+const template = document.documentElement.cloneNode(true);
+const subjects = ['Hindi','English','Math','Computer','Science','SST'];
 const seed = JSON.parse(byId('seed').textContent);
-const storageKey = 'student-result-demo-v1-' + JSON.stringify(seed);
+const storageKey = 'student-result-v2-' + location.pathname + '-' + JSON.stringify(seed);
 let records = seed.map(r => ({...r}));
-let storageAvailable = true;
-try { const saved = localStorage.getItem(storageKey); if (saved) { const parsed = JSON.parse(saved); if (Array.isArray(parsed) && parsed.every(r => r && ['id','name','class','marks','status'].every(k => typeof r[k] === 'string'))) records = parsed; } } catch { storageAvailable = false; }
-function save() { try { localStorage.setItem(storageKey, JSON.stringify(records)); } catch { storageAvailable = false; } }
-function lookup() {
-  const id = byId('lookupId').value.trim();
-  const record = records.find(r => r.id === id);
-  byId('message').hidden = !!record;
-  byId('result').hidden = !record;
-  if (!record) { byId('message').textContent = 'ID nahi mila. ID check karke dobara try karein.'; return; }
-  const grid = byId('resultGrid'); grid.replaceChildren();
-  for (const [label,key] of [['Student ID','id'],['Name','name'],['Class','class'],['Marks','marks'],['Result','status']]) {
-    const field = document.createElement('div'); field.className = 'field';
-    const caption = document.createElement('small'); caption.textContent = label;
-    const value = document.createElement('strong'); value.textContent = record[key];
-    field.append(caption,value); grid.append(field);
+let storageAvailable = true, editingId = null;
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    if (Array.isArray(parsed) && parsed.every(validRecord)) records = parsed;
   }
+} catch { storageAvailable = false; }
+function validRecord(r) {
+  return r && ['id','name','class','section'].every(k => typeof r[k] === 'string' && r[k].trim()) &&
+    Number.isFinite(r.pass) && r.pass >= 0 && r.pass <= 100 &&
+    Array.isArray(r.marks) && r.marks.length === subjects.length &&
+    r.marks.every(m => m && Number.isFinite(m.max) && m.max > 0 && Number.isFinite(m.obtained) && m.obtained >= 0 && m.obtained <= m.max);
+}
+function save() {
+  try { localStorage.setItem(storageKey, JSON.stringify(records)); }
+  catch { storageAvailable = false; }
+}
+function calculate(r) {
+  const max = r.marks.reduce((n,m) => n + m.max, 0);
+  const obtained = r.marks.reduce((n,m) => n + m.obtained, 0);
+  const percentage = max ? obtained / max * 100 : 0;
+  const passed = r.marks.every(m => m.obtained * 100 >= m.max * r.pass);
+  return {max,obtained,percentage,passed};
+}
+const format = n => Number(n.toFixed(2)).toString();
+function field(parent,label,value,cls='') {
+  const box = document.createElement('div'); box.className = 'field';
+  const small = document.createElement('small'); small.textContent = label;
+  const strong = document.createElement('strong'); strong.textContent = value; strong.className = cls;
+  box.append(small,strong); parent.append(box);
+}
+function lookup() {
+  const r = records.find(x => x.id === byId('lookupId').value.trim());
+  byId('result').hidden = !r; byId('message').hidden = !!r;
+  if (!r) { byId('message').textContent = 'ID nahi mila. Dobara check karein.'; return; }
+  const student = byId('studentGrid'), rows = byId('marksRows'), totals = byId('totalGrid');
+  student.replaceChildren(); rows.replaceChildren(); totals.replaceChildren();
+  for (const [label,value] of [['Student ID',r.id],['Name',r.name],['Class / Section',r.class + ' / ' + r.section]]) field(student,label,value);
+  subjects.forEach((subject,i) => {
+    const row = document.createElement('tr');
+    for (const value of [subject,format(r.marks[i].obtained),format(r.marks[i].max)]) {
+      const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+    }
+    rows.append(row);
+  });
+  const t = calculate(r);
+  field(totals,'Total obtained / maximum',format(t.obtained) + ' / ' + format(t.max));
+  field(totals,'Percentage',format(t.percentage) + '%');
+  field(totals,'Result',t.passed ? 'Pass' : 'Fail',t.passed ? 'pass' : 'fail');
+  byId('passNote').textContent = 'Passing rule: har subject mein kam se kam ' + format(r.pass) + '%.';
 }
 byId('lookupForm').addEventListener('submit', e => { e.preventDefault(); lookup(); });
 byId('sampleBtn').addEventListener('click', () => { byId('lookupId').value = byId('sampleBtn').textContent; lookup(); });
-let editingId = null;
-function clearForm() { byId('editForm').reset(); editingId = null; }
+const inputs = [];
+subjects.forEach((subject,i) => {
+  const row = document.createElement('div'); row.className = 'marksEdit';
+  const name = document.createElement('span'); name.textContent = subject;
+  const obtained = document.createElement('input'); obtained.type = 'number'; obtained.min = '0'; obtained.step = 'any'; obtained.required = true; obtained.placeholder = '0'; obtained.setAttribute('aria-label',subject + ' obtained');
+  const max = document.createElement('input'); max.type = 'number'; max.min = '0.01'; max.step = 'any'; max.defaultValue = '100'; max.required = true; max.setAttribute('aria-label',subject + ' maximum');
+  row.append(name,obtained,max); byId('subjectInputs').append(row); inputs.push({obtained,max});
+});
+function formRecord() {
+  return {id:byId('editId').value.trim(),name:byId('editName').value.trim(),class:byId('editClass').value.trim(),section:byId('editSection').value.trim(),pass:Number(byId('passPercent').value),marks:inputs.map(m => ({obtained:Number(m.obtained.value),max:Number(m.max.value)}))};
+}
+function preview() {
+  const r = formRecord();
+  const complete = inputs.every(m => m.obtained.value !== '' && m.max.value !== '') && byId('passPercent').value !== '';
+  if (!complete || !validRecord({...r,id:'preview',name:'preview',class:'preview',section:'preview'})) {
+    byId('preview').textContent = 'Marks bharne par total, percentage aur result dikhega.'; return;
+  }
+  const t = calculate(r);
+  byId('preview').textContent = 'Total ' + format(t.obtained) + ' / ' + format(t.max) + ' · ' + format(t.percentage) + '% · ' + (t.passed ? 'Pass' : 'Fail');
+}
+byId('editForm').addEventListener('input',preview);
+function clearForm() { byId('editForm').reset(); editingId = null; preview(); }
+byId('clearEdit').addEventListener('click',clearForm);
 function renderRecords() {
   const list = byId('records'); list.replaceChildren();
-  byId('sampleBtn').parentElement.hidden = !records.length;
+  byId('sampleLine').hidden = !records.length;
   if (records.length) byId('sampleBtn').textContent = records[0].id;
-  for (const record of records) {
+  for (const r of records) {
     const row = document.createElement('div'); row.className = 'editrow';
-    const name = document.createElement('span'); name.textContent = record.id + ' · ' + record.name;
+    const title = document.createElement('span'); title.textContent = r.id + ' · ' + r.name;
+    const actions = document.createElement('div'); actions.className = 'actions';
     const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'secondary'; edit.textContent = 'Edit';
-    edit.addEventListener('click', () => { editingId = record.id; for (const [field,key] of [['editId','id'],['editName','name'],['editClass','class'],['editMarks','marks'],['editStatus','status']]) byId(field).value = record[key]; byId('editId').focus(); });
+    edit.addEventListener('click',() => {
+      editingId = r.id;
+      for (const [id,key] of [['editId','id'],['editName','name'],['editClass','class'],['editSection','section'],['passPercent','pass']]) byId(id).value = r[key];
+      inputs.forEach((m,i) => { m.obtained.value = r.marks[i].obtained; m.max.value = r.marks[i].max; });
+      preview(); byId('editId').focus();
+    });
     const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary'; remove.textContent = 'Remove';
-    remove.addEventListener('click', () => { if (!confirm('Is result ko remove karein?')) return; records = records.filter(r => r.id !== record.id); if (editingId === record.id) clearForm(); save(); renderRecords(); byId('result').hidden = true; byId('message').hidden = true; byId('editNotice').textContent = 'Result removed.'; });
-    const actions = document.createElement('div'); actions.className = 'actions'; actions.style.marginTop = '0'; actions.append(edit,remove);
-    row.append(name,actions); list.append(row);
+    remove.addEventListener('click',() => {
+      if (!confirm('Is result ko remove karein?')) return;
+      records = records.filter(x => x.id !== r.id); if (editingId === r.id) clearForm();
+      save(); renderRecords(); byId('result').hidden = true; byId('editNotice').textContent = 'Result removed.';
+    });
+    actions.append(edit,remove); row.append(title,actions); list.append(row);
   }
 }
-byId('editForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const record = {id:byId('editId').value.trim(),name:byId('editName').value.trim(),class:byId('editClass').value.trim(),marks:byId('editMarks').value.trim(),status:byId('editStatus').value.trim()};
-  if (Object.values(record).some(v => !v)) { byId('editNotice').textContent = 'Sabhi fields bharein.'; return; }
-  if (editingId !== null && editingId !== record.id && records.some(r => r.id === record.id)) { byId('editNotice').textContent = 'Yeh ID pehle se maujood hai.'; return; }
-  const index = records.findIndex(r => r.id === (editingId ?? record.id));
-  if (index < 0) records.push(record); else records[index] = record;
-  save(); renderRecords(); clearForm();
-  byId('result').hidden = true; byId('message').hidden = true;
-  byId('editNotice').textContent = storageAvailable ? 'Result saved.' : 'Browser storage unavailable. Updated website download karke changes rakhein.';
+byId('editForm').addEventListener('submit',e => {
+  e.preventDefault(); const r = formRecord();
+  if (!validRecord(r)) { byId('editNotice').textContent = 'Details check karein. Obtained marks maximum se zyada nahi hone chahiye.'; return; }
+  const index = records.findIndex(x => x.id === (editingId ?? r.id));
+  if (editingId !== null && editingId !== r.id && records.some(x => x.id === r.id)) { byId('editNotice').textContent = 'Yeh ID pehle se maujood hai.'; return; }
+  if (index < 0) records.push(r); else records[index] = r;
+  save(); renderRecords(); clearForm(); byId('result').hidden = true; byId('message').hidden = true;
+  byId('editNotice').textContent = storageAvailable ? 'Result saved in this browser.' : 'Storage unavailable. Updated website download karein.';
 });
-byId('clearEdit').addEventListener('click', clearForm);
-byId('download').addEventListener('click', () => {
-  const copy = document.documentElement.cloneNode(true);
-  copy.querySelector('#seed').textContent = JSON.stringify(records).replace(/</g, '\\u003c');
-  copy.querySelector('#result').hidden = true; copy.querySelector('#message').hidden = true;
-  copy.querySelector('#resultGrid').replaceChildren(); copy.querySelector('#message').textContent = '';
-  copy.querySelector('#settings').removeAttribute('open');
-  copy.querySelector('#records').replaceChildren(); copy.querySelector('#editNotice').textContent = '';
-  for (const input of copy.querySelectorAll('input')) input.removeAttribute('value');
-  const blob = new Blob(['<!DOCTYPE html>\n',copy.outerHTML], {type:'text/html;charset=utf-8'});
-  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'index.html'; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+byId('download').addEventListener('click',() => {
+  const copy = template.cloneNode(true);
+  copy.querySelector('#seed').textContent = JSON.stringify(records).replace(/</g,'\\u003c');
+  const blob = new Blob(['<!DOCTYPE html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = 'index.html'; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
 });
-renderRecords();
+renderRecords(); preview();
 </script>
 </body>
 </html>
