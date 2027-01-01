@@ -60,7 +60,7 @@ footer{margin-top:26px;color:#627588;font-size:13px}[hidden]{display:none!import
 </section>
 <details id="settings"><summary>Add / edit results</summary>
 <div class="editor">
-<p class="muted">ID aur student details bharein. Har subject ke obtained marks aur maximum marks daalein. Total, percentage aur pass/fail apne aap calculate honge.</p>
+<p class="muted">ID aur student details bharein. Har subject ke obtained marks daalein. Har subject 50 marks ka hai. Total, percentage aur pass/fail apne aap calculate honge.</p>
 <form id="editForm">
 <div class="formgrid">
 <div><label for="editId">Student ID</label><input id="editId" required placeholder="e.g. 1004"></div>
@@ -82,7 +82,7 @@ footer{margin-top:26px;color:#627588;font-size:13px}[hidden]{display:none!import
 </div></details>
 <footer>Student Result Portal · Sample data</footer>
 </main>
-<script id="seed" type="application/json">[{"id":"1001","name":"Rahul","class":"10","section":"A","pass":33,"marks":[{"obtained":82,"max":100},{"obtained":88,"max":100},{"obtained":91,"max":100},{"obtained":85,"max":100},{"obtained":79,"max":100},{"obtained":85,"max":100}]},{"id":"1002","name":"Priya","class":"10","section":"B","pass":33,"marks":[{"obtained":94,"max":100},{"obtained":91,"max":100},{"obtained":95,"max":100},{"obtained":89,"max":100},{"obtained":90,"max":100},{"obtained":93,"max":100}]}]</script>
+<script id="seed" type="application/json">[{"id":"1001","name":"Rahul","class":"10","section":"A","pass":33,"marks":[{"obtained":41.0,"max":50},{"obtained":44.0,"max":50},{"obtained":45.5,"max":50},{"obtained":42.5,"max":50},{"obtained":39.5,"max":50},{"obtained":42.5,"max":50}]},{"id":"1002","name":"Priya","class":"10","section":"B","pass":33,"marks":[{"obtained":47.0,"max":50},{"obtained":45.5,"max":50},{"obtained":47.5,"max":50},{"obtained":44.5,"max":50},{"obtained":45.0,"max":50},{"obtained":46.5,"max":50}]}]</script>
 <script>
 const byId = id => document.getElementById(id);
 const template = document.documentElement.cloneNode(true);
@@ -149,7 +149,7 @@ subjects.forEach((subject,i) => {
   const row = document.createElement('div'); row.className = 'marksEdit';
   const name = document.createElement('span'); name.textContent = subject;
   const obtained = document.createElement('input'); obtained.type = 'number'; obtained.min = '0'; obtained.step = 'any'; obtained.required = true; obtained.placeholder = '0'; obtained.setAttribute('aria-label',subject + ' obtained');
-  const max = document.createElement('input'); max.type = 'number'; max.min = '0.01'; max.step = 'any'; max.defaultValue = '100'; max.required = true; max.setAttribute('aria-label',subject + ' maximum');
+  const max = document.createElement('input'); max.type = 'number'; max.min = '0.01'; max.step = 'any'; max.defaultValue = '50'; max.readOnly = true; max.required = true; max.setAttribute('aria-label',subject + ' maximum');
   row.append(name,obtained,max); byId('subjectInputs').append(row); inputs.push({obtained,max});
 });
 function formRecord() {
