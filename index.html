@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Result Portal</title>
+<style>
+*{box-sizing:border-box} :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#172b42;background:#f1f5f9;line-height:1.5} body{margin:0} button,input,textarea{font:inherit} button{cursor:pointer} .top{background:#132d4a;color:white;padding:18px max(24px,calc((100vw - 960px)/2));display:flex;align-items:center;gap:12px} .logo{width:40px;height:40px;background:#2d5a83;border-radius:12px;display:grid;place-items:center;flex:none} .brand{font-weight:700;font-size:17px} .sub{font-size:12px;color:#c3d5e7} main{max-width:960px;margin:0 auto;padding:52px 24px 36px} .eyebrow{font-size:12px;letter-spacing:.14em;font-weight:750;color:#176b72;text-transform:uppercase} h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.045em;line-height:1.12;margin:10px 0 12px} p{margin:0} .intro{color:#526578;max-width:620px;font-size:17px} .card{background:white;border:1px solid #d9e3ed;border-radius:20px;box-shadow:0 8px 24px #223c5910;padding:26px;margin-top:26px} h2{font-size:22px;letter-spacing:-.025em;margin:0 0 7px} .muted{color:#526578;font-size:14px} label{display:block;font-size:14px;font-weight:650;margin:16px 0 6px} input,textarea{width:100%;border:1px solid #bacada;background:#fff;color:#172b42;border-radius:10px;padding:12px 14px;outline-offset:2px} .search{display:flex;gap:10px;margin-top:6px} .search input{min-width:0} .primary{background:#146c70;color:white;border:0;border-radius:10px;padding:12px 20px;font-weight:700;white-space:nowrap} .primary:hover{background:#10575b} .secondary{background:#f5f8fb;border:1px solid #ccd9e5;border-radius:9px;padding:9px 14px;color:#24415c;font-weight:650} .sample{margin-top:14px;font-size:14px;color:#526578} .link{padding:0;background:none;border:0;color:#12676d;text-decoration:underline;font-weight:650} .result{margin-top:20px;border:1px solid #b9d9d5;background:#f1faf7;padding:20px;border-radius:14px} .result h3{margin:0 0 12px;font-size:21px} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px} .field{background:white;border:1px solid #d5e7e2;border-radius:10px;padding:12px;overflow-wrap:anywhere} .field small{display:block;color:#526578;font-size:12px} .field strong{display:block;margin-top:3px} .error{color:#9b2929;background:#fff3f2;border:1px solid #f0c6c2;border-radius:10px;padding:12px;margin-top:16px} details{margin-top:24px;background:white;border:1px solid #d9e3ed;border-radius:16px;padding:18px 22px} summary{font-weight:700;cursor:pointer} .editor{margin-top:16px} .editrow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e2e9f0;overflow-wrap:anywhere} .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px} .notice{margin-top:14px;font-size:13px;color:#526578} footer{margin-top:28px;color:#627588;font-size:13px} [hidden]{display:none!important} @media(max-width:540px){main{padding-top:32px}.card{padding:18px}.search{flex-direction:column}.grid{grid-template-columns:1fr 1fr}.top{padding:14px 20px}} 
+</style>
+</head>
+<body>
+<header class="top"><div class="logo" aria-hidden="true"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5zM6 11v5c3 3 9 3 12 0v-5M22 9v7"/></svg></div><div><div class="brand">Student Result Portal</div><div class="sub">Academic results</div></div></header>
+<main>
+<div class="eyebrow">Result services</div>
+<h1>Check your result</h1>
+<p class="intro">Enter your student ID to view the result linked to it.</p>
+<section class="card" aria-labelledby="lookupTitle">
+<h2 id="lookupTitle">Student ID lookup</h2><p class="muted">Apna ID number enter karein.</p>
+<form id="lookupForm"><label for="lookupId">Student ID</label><div class="search"><input id="lookupId" placeholder="e.g. 1001" required autocomplete="off"><button class="primary" type="submit">View result</button></div></form>
+<div class="sample">Try a sample ID <button type="button" class="link" id="sampleBtn">1001</button></div>
+<div id="message" class="error" role="status" hidden></div>
+<div id="result" class="result" aria-live="polite" hidden><h3>Result details</h3><div class="grid" id="resultGrid"></div></div>
+</section>
+<details id="settings"><summary>Edit sample results</summary>
+<div class="editor"><p class="muted">Yahan ID aur result add ya edit karein. Changes isi browser mein save hote hain. Updated website share karne ke liye neeche download karein.</p>
+<form id="editForm"><label for="editId">Student ID</label><input id="editId" required placeholder="e.g. 1004"><label for="editName">Student name</label><input id="editName" required placeholder="e.g. Neha"><label for="editClass">Class</label><input id="editClass" required placeholder="e.g. 10 A"><label for="editMarks">Marks</label><input id="editMarks" required placeholder="e.g. 88/100"><label for="editStatus">Result / custom message</label><input id="editStatus" required placeholder="e.g. Pass"><div class="actions"><button type="submit" class="primary">Save result</button><button type="button" class="secondary" id="clearEdit">Clear form</button></div></form>
+<div id="records"></div><div class="actions"><button type="button" class="secondary" id="download">Download updated website</button></div>
+<p id="editNotice" class="notice" role="status"></p><p class="notice">Downloaded HTML mein saare saved results included honge. Public hosting par real student records public ho sakte hain. Demo ke liye sample data use karein.</p></div>
+</details>
+<footer>Demo portal · Sample records can be changed above.</footer>
+</main>
+<script id="seed" type="application/json">[{"id":"1001","name":"Rahul","class":"10 A","marks":"85/100","status":"Pass"},{"id":"1002","name":"Priya","class":"10 A","marks":"92/100","status":"Pass"},{"id":"1003","name":"Aman","class":"10 B","marks":"76/100","status":"Pass"}]</script>
+<script>
+const byId = id => document.getElementById(id);
+const seed = JSON.parse(byId('seed').textContent);
+const storageKey = 'student-result-demo-v1-' + JSON.stringify(seed);
+let records = seed.map(r => ({...r}));
+let storageAvailable = true;
+try { const saved = localStorage.getItem(storageKey); if (saved) { const parsed = JSON.parse(saved); if (Array.isArray(parsed) && parsed.every(r => r && ['id','name','class','marks','status'].every(k => typeof r[k] === 'string'))) records = parsed; } } catch { storageAvailable = false; }
+function save() { try { localStorage.setItem(storageKey, JSON.stringify(records)); } catch { storageAvailable = false; } }
+function lookup() {
+  const id = byId('lookupId').value.trim();
+  const record = records.find(r => r.id === id);
+  byId('message').hidden = !!record;
+  byId('result').hidden = !record;
+  if (!record) { byId('message').textContent = 'ID nahi mila. ID check karke dobara try karein.'; return; }
+  const grid = byId('resultGrid'); grid.replaceChildren();
+  for (const [label,key] of [['Student ID','id'],['Name','name'],['Class','class'],['Marks','marks'],['Result','status']]) {
+    const field = document.createElement('div'); field.className = 'field';
+    const caption = document.createElement('small'); caption.textContent = label;
+    const value = document.createElement('strong'); value.textContent = record[key];
+    field.append(caption,value); grid.append(field);
+  }
+}
+byId('lookupForm').addEventListener('submit', e => { e.preventDefault(); lookup(); });
+byId('sampleBtn').addEventListener('click', () => { byId('lookupId').value = byId('sampleBtn').textContent; lookup(); });
+let editingId = null;
+function clearForm() { byId('editForm').reset(); editingId = null; }
+function renderRecords() {
+  const list = byId('records'); list.replaceChildren();
+  byId('sampleBtn').parentElement.hidden = !records.length;
+  if (records.length) byId('sampleBtn').textContent = records[0].id;
+  for (const record of records) {
+    const row = document.createElement('div'); row.className = 'editrow';
+    const name = document.createElement('span'); name.textContent = record.id + ' · ' + record.name;
+    const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'secondary'; edit.textContent = 'Edit';
+    edit.addEventListener('click', () => { editingId = record.id; for (const [field,key] of [['editId','id'],['editName','name'],['editClass','class'],['editMarks','marks'],['editStatus','status']]) byId(field).value = record[key]; byId('editId').focus(); });
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary'; remove.textContent = 'Remove';
+    remove.addEventListener('click', () => { if (!confirm('Is result ko remove karein?')) return; records = records.filter(r => r.id !== record.id); if (editingId === record.id) clearForm(); save(); renderRecords(); byId('result').hidden = true; byId('message').hidden = true; byId('editNotice').textContent = 'Result removed.'; });
+    const actions = document.createElement('div'); actions.className = 'actions'; actions.style.marginTop = '0'; actions.append(edit,remove);
+    row.append(name,actions); list.append(row);
+  }
+}
+byId('editForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const record = {id:byId('editId').value.trim(),name:byId('editName').value.trim(),class:byId('editClass').value.trim(),marks:byId('editMarks').value.trim(),status:byId('editStatus').value.trim()};
+  if (Object.values(record).some(v => !v)) { byId('editNotice').textContent = 'Sabhi fields bharein.'; return; }
+  if (editingId !== null && editingId !== record.id && records.some(r => r.id === record.id)) { byId('editNotice').textContent = 'Yeh ID pehle se maujood hai.'; return; }
+  const index = records.findIndex(r => r.id === (editingId ?? record.id));
+  if (index < 0) records.push(record); else records[index] = record;
+  save(); renderRecords(); clearForm();
+  byId('result').hidden = true; byId('message').hidden = true;
+  byId('editNotice').textContent = storageAvailable ? 'Result saved.' : 'Browser storage unavailable. Updated website download karke changes rakhein.';
+});
+byId('clearEdit').addEventListener('click', clearForm);
+byId('download').addEventListener('click', () => {
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelector('#seed').textContent = JSON.stringify(records).replace(/</g, '\\u003c');
+  copy.querySelector('#result').hidden = true; copy.querySelector('#message').hidden = true;
+  copy.querySelector('#resultGrid').replaceChildren(); copy.querySelector('#message').textContent = '';
+  copy.querySelector('#settings').removeAttribute('open');
+  copy.querySelector('#records').replaceChildren(); copy.querySelector('#editNotice').textContent = '';
+  for (const input of copy.querySelectorAll('input')) input.removeAttribute('value');
+  const blob = new Blob(['<!DOCTYPE html>\n',copy.outerHTML], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'index.html'; a.click(); setTimeout(() => URL.revokeObjectURL(url),1000);
+});
+renderRecords();
+</script>
+</body>
+</html>
